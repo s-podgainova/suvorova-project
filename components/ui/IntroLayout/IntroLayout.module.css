@@ -1,0 +1,89 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 60px;
+}
+
+@media (width > 768px) {
+  .reversed .image {
+    order: 1;
+  }
+
+  .reversed .copy {
+    justify-content: center;
+  }
+
+  .reversed .description,
+  .reversed .copy a {
+    margin-block: 0;
+  }
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.eyebrow {
+  position: relative;
+  padding-inline-start: var(--section-marker-text-offset);
+  margin-block: 20px -2px;
+  font-family: var(--font-montserrat), system-ui, sans-serif;
+  font-size: var(--section-label-font-size);
+  font-weight: 400;
+  color: var(--color-heading);
+  text-transform: uppercase;
+  letter-spacing: var(--section-label-letter-spacing);
+}
+
+.eyebrow::before {
+  position: absolute;
+  top: var(--section-marker-top);
+  left: 0;
+  width: var(--section-marker-size);
+  height: var(--section-marker-size);
+  content: "";
+  background-color: var(--section-marker-color);
+  border-radius: 50%;
+  transform: translateY(-50%);
+}
+
+.title {
+  padding-block-end: 24px;
+  border-block-end: 1px solid var(--color-accent);
+}
+
+.description {
+  margin-block-start: auto;
+  font-size: 17px;
+}
+
+.copy a {
+  align-self: flex-start;
+  margin-block-end: auto;
+}
+
+@media (width <= 960px) {
+  .reversed .description {
+    font-size: 16px;
+  }
+}
+
+@media (width <= 768px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .description,
+  .copy a {
+    margin-block: 0;
+  }
+}

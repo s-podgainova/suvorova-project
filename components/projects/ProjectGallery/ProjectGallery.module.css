@@ -1,0 +1,34 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 30px;
+}
+
+.image {
+  display: block;
+  object-fit: cover;
+}
+
+.thumbnail {
+  position: relative;
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 3 / 4;
+  padding: 0;
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+
+@media (width < 768px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+@media (width <= 560px) {
+  .grid {
+    gap: 20px 10px;
+  }
+}

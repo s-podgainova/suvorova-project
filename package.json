@@ -4,12 +4,18 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build --webpack",
+    "build:images": "npm run build && next-image-export-optimizer",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "npm run lint:js && npm run lint:css",
+    "lint:js": "eslint . --fix",
+    "lint:imports": "eslint . --fix --config eslint.imports.config.mjs",
+    "lint:css": "stylelint \"**/*.css\" --fix"
   },
   "dependencies": {
     "next": "16.1.6",
+    "next-image-export-optimizer": "^1.21.2",
+    "photoswipe": "^5.4.4",
     "react": "19.2.3",
     "react-dom": "19.2.3"
   },
@@ -19,6 +25,13 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.1.6",
+    "eslint-plugin-simple-import-sort": "^13.0.0",
+    "postcss": "^8.5.19",
+    "stylelint": "^17.14.1",
+    "stylelint-config-css-modules": "^4.6.0",
+    "stylelint-config-recess-order": "^7.7.0",
+    "stylelint-config-standard": "^40.0.0",
+    "stylelint-order": "^8.1.1",
     "typescript": "^5"
   }
 }

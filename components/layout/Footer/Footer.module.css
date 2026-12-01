@@ -1,0 +1,35 @@
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: 45px;
+  margin-block-start: 90px;
+}
+
+.container {
+  padding-block: 0;
+}
+
+.bottom {
+  padding: 30px 0;
+  border-block-start: var(--border);
+}
+
+.copyright {
+  margin-block-end: 20px;
+  font-size: 13px;
+}
+
+.disclaimer {
+  font-size: 10px;
+  line-height: 1.55;
+  color: lightgrey;
+}
+
+.email {
+  display: inline-block;
+  padding-block: 8px;
+  margin-block-end: 24px;
+  text-decoration-color: var(--color-accent);
+  text-underline-offset: 7px;
+  transition: color 0.3s;
+}

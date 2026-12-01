@@ -1,0 +1,22 @@
+.projectsList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px 60px;
+  margin-block-start: 40px;
+}
+
+.catalog {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 30px;
+}
+
+@media (width <= 768px) {
+  .projectsList {
+    grid-template-columns: 1fr;
+  }
+
+  .catalog {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+}

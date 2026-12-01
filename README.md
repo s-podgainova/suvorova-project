@@ -1,36 +1,92 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Suvorova Interiors
 
-## Getting Started
+Сайт-портфолио дизайнера интерьеров Софии-Марии Суворовой. Next.js 16, React 19, TypeScript и CSS Modules. Сайт собирается в статические файлы и публикуется в Yandex Object Storage.
 
-First, run the development server:
+## Локальный запуск
 
-```bash
+Используется Node.js 22 и npm.
+
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Сайт доступен по адресу [localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Структура проекта
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `app/` — страницы и общие layout.
+- `components/` — компоненты интерфейса, секции и галереи.
+- `data/projects/` — каталог проектов и списки фотографий.
+- `types/project.ts` — тип проекта.
+- `styles/` — сброс стилей, глобальные правила и CSS-переменные.
+- `public/` — локальные изображения, шрифты и иконки.
+- `scripts/verify-export.mjs` — проверка собранного сайта.
+- `.github/workflows/deploy-production.yml` — публикация в прод.
 
-## Learn More
+## Добавление проекта
 
-To learn more about Next.js, take a look at the following resources:
+1. Загрузить фотографии в хранилище изображений.
+2. Создать файл галереи в `data/projects/` по образцу существующего. Для каждой фотографии указать адрес, ширину и высоту. Экспортировать `gallery` и `cover`.
+3. Подключить галерею в `data/projects/projectsData.js` и добавить проект в массив `projects`. Поля описаны в `types/project.ts`. Необязательное поле `featureOrder` задаёт порядок показа на главной, где выводятся первые четыре проекта.
+4. Выполнить полную сборку и проверить экспорт.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Страница проекта создаётся по его `slug`. Конфиг `remoteOptimizedImages.js` автоматически получает фотографии из общего каталога.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Каталог написан на JavaScript, чтобы его мог напрямую читать оптимизатор изображений. Проверка типов включена через `// @ts-check` и JSDoc-аннотацию `Project[]`.
 
-## Deploy on Vercel
+Адрес хранилища исходных фотографий задан отдельно в `data/projects/storage.js`. Бакет публикации сайта задаётся в GitHub.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Проверки и сборка
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Проверка кода без изменения файлов:
+
+```sh
+npx --no-install eslint .
+npx --no-install stylelint "**/*.css"
+```
+
+Команда `npm run lint` запускает линтеры с автоматическим исправлением файлов.
+
+Полная сборка для публикации:
+
+```sh
+npm run build:images
+node scripts/verify-export.mjs
+```
+
+Сборка проверяет TypeScript, создаёт страницы и оптимизирует изображения. Для загрузки исходных фотографий нужен доступ к хранилищу. Готовый сайт находится в `out/`. Проверка экспорта проверяет обязательные страницы, включая все проекты, и наличие локальных файлов по ссылкам в HTML.
+
+Для просмотра `out/` нужен статический HTTP-сервер с поддержкой `index.html` в каталогах. Например:
+
+```sh
+npx serve out
+```
+
+При первом запуске npm предложит установить утилиту `serve`. Для проверки открыть адрес из вывода команды. Страница ошибки хостинга задаётся отдельно файлом `404.html`.
+
+`npm run build` выполняет сборку Next.js без последующего запуска оптимизатора. Для готового релизного артефакта используется `npm run build:images`. Команда `npm start` вызывает сервер Next.js и несовместима с текущим режимом статического экспорта.
+
+## Публикация
+
+Прод публикуется автоматически после каждого push в ветку `main`, включая слияние pull request в эту ветку.
+
+В настройках репозитория GitHub открыть **Settings → Secrets and variables → Actions** и добавить:
+
+| Раздел | Имя | Значение |
+| --- | --- | --- |
+| Variables | `YC_PROD_BUCKET` | Имя боевого бакета сайта |
+| Secrets | `YC_PROD_S3_ACCESS_KEY_ID` | Ключ доступа к продовому хранилищу |
+| Secrets | `YC_PROD_S3_SECRET_ACCESS_KEY` | Секретный ключ |
+
+Ключи должны разрешать загрузку и удаление файлов, а также настройку хостинга в указанном бакете.
+
+После отправки изменений в `main` публикация запускается автоматически. Ход выполнения и результат доступны в **Actions → Deploy production site to Yandex Object Storage**.
+
+Для повторной публикации без нового коммита можно нажать **Run workflow** в этом же разделе и выбрать `main`.
+
+Workflow устанавливает зависимости, проверяет код, собирает сайт, проверяет экспорт и синхронизирует `out/` с бакетом. Файлы, отсутствующие в новом экспорте, удаляются из бакета. Бакет предназначен только для собранного сайта.
+
+Главная страница хостинга — `index.html`, страница ошибки — `404.html`. Домен, DNS и HTTPS настраиваются отдельно в инфраструктуре продового облака.
+
+После публикации проверить главную страницу, прямой вход на страницу проекта, открытие фотографий и ответ 404 для несуществующего адреса.
