@@ -17,7 +17,7 @@ main {
 .page {
   display: flex;
   flex-direction: column;
-  gap: 120px;
+  gap: var(--section-spacing);
 }
 
 h1,

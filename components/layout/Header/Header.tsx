@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -14,20 +14,6 @@ export const Header = () => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
 
   const burgerRef = useRef<HTMLButtonElement | null>(null);
-  const headerRef = useRef<HTMLButtonElement | null>(null);
-
-  useEffect(() => {
-    const header = headerRef.current;
-
-    if (!header) return;
-
-    const headerHeight = header.offsetHeight;
-
-    document.documentElement.style.setProperty(
-      " --header-height",
-      `${headerHeight}`,
-    );
-  }, []);
 
   const toggleMenu = () => {
     setIsOpen((prev) => !prev);
@@ -39,10 +25,7 @@ export const Header = () => {
 
   return (
     <>
-      <header
-        ref={headerRef}
-        className={styles.header}
-      >
+      <header className={styles.header}>
         <Container>
           <div className={styles.inner}>
             <Link href="/" className={styles.logo} aria-label="На главную">

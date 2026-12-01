@@ -11,7 +11,6 @@
   --color-line: var(--grey-400);
   --color-heading: var(--black);
   --color-text: var(--grey-200);
-  --color-hero-content: var(--white);
 
   /* Типографика */
   --font-size-regular: 15px;
@@ -19,6 +18,7 @@
 
   /* Отступы */
   --header-height: 100px;
+  --section-spacing: 120px;
   --container-pad: 12px;
   --section-padding-top: 120px;
   --section-padding-bottom: 120px;
@@ -26,6 +26,14 @@
   /* Линии */
   --border: 1px solid var(--color-line);
 
+  /* Подписи секций и их маркеры */
+  --section-label-font-size: 12px;
+  --section-label-letter-spacing: 3px;
+  --section-marker-size: 5px;
+  --section-marker-text-offset: 15px;
+  --section-marker-top: 13px;
+  --section-marker-color: var(--color-accent);
+
   /* Для отдельных компонентов */
-  --color-burger: #1b1b1b;
+  --color-burger: var(--black);
 }

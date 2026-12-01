@@ -5,16 +5,8 @@
   margin-block-start: 90px;
 }
 
-.footer .title {
-  font-size: 24px;
-}
-
 .container {
   padding-block: 0;
-}
-
-.container .title {
-  font-size: 22px;
 }
 
 .bottom {
@@ -40,14 +32,4 @@
   text-decoration-color: var(--color-accent);
   text-underline-offset: 7px;
   transition: color 0.3s;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .mail:hover {
-    color: var(--color-accent);
-  }
-}
-
-.mail:active {
-  color: var(--color-accent);
 }

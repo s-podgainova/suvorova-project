@@ -13,7 +13,7 @@ export const ContactsBlock = ({ headingAs = "h2" }: { headingAs?: "h1" | "h2" })
       className={styles.container}
     >
       <p>Санкт-Петербург</p>
-      <a href="#" className={styles.email}>
+      <a href="mailto:info@suvorova-interior.ru" className={styles.email}>
         info@suvorova-interior.ru
       </a>
       <div>
