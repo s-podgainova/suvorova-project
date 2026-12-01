@@ -1,10 +1,10 @@
-import composerPhoto from "@/public/images/projects/composer.webp";
-import gloraPhoto from "@/public/images/projects/glora1.webp";
-import marinePhoto from "@/public/images/projects/marine.jpg";
-import mistolaPhotoJPG from "@/public/images/projects/mistola.jpg";
 import { Project } from "@/types/project";
 
+import { cover as composerCover, gallery as composerGallery } from "./composerImages";
+import { cover as gloraCover, gallery as gloraGallery } from "./gloraImages";
+import { cover as gloraPinkCover, gallery as gloraPinkGallery } from "./gloraPinkImages";
 import { cover as mistolaCover, gallery as mistolaGallery } from "./mistolaImages";
+import { cover as seasideCover, gallery as seasideGallery } from "./seasideImages";
 
 export const projects: Project[] = [
   {
@@ -25,9 +25,9 @@ export const projects: Project[] = [
     featureOrder: 2,
     area: "39 м²",
     location: "Санкт-Петербург",
-    cover: mistolaPhotoJPG,
+    cover: gloraPinkCover,
     coverAlt: "ЖК GloraX Василеостровский",
-    gallery: [{ src: gloraPhoto }],
+    gallery: gloraPinkGallery,
   },
   {
     slug: "composers-street",
@@ -36,9 +36,9 @@ export const projects: Project[] = [
     featureOrder: 3,
     area: "26 м²",
     location: "Санкт-Петербург",
-    cover: composerPhoto,
+    cover: composerCover,
     coverAlt: "Улица Композиторов",
-    gallery: [{ src: composerPhoto }],
+    gallery: composerGallery,
   },
   {
     slug: "seaside-promenade",
@@ -47,18 +47,18 @@ export const projects: Project[] = [
     featureOrder: 4,
     area: "67 м²",
     location: "Санкт-Петербург",
-    cover: marinePhoto,
+    cover: seasideCover,
     coverAlt: "ЖК Морская Набережная",
-    gallery: [{ src: marinePhoto }],
+    gallery: seasideGallery,
   },
-    {
+  {
     slug: "glorax",
     type: "Квартира",
     title: "ЖК GloraX",
     area: "73 м²",
     location: "Санкт-Петербург",
-    cover: marinePhoto,
+    cover: gloraCover,
     coverAlt: "ЖК GloraX",
-    gallery: [{ src: marinePhoto }],
+    gallery: gloraGallery,
   },
 ];
