@@ -7,7 +7,7 @@
   display: flex;
   visibility: hidden;
   flex-direction: column;
-  inline-size: 340px;
+  inline-size: min(340px, 100%);
   padding: 0 40px;
   pointer-events: none;
   background-color: var(--color-bg);
@@ -67,10 +67,4 @@
   color: var(--color-accent);
   text-transform: uppercase;
   letter-spacing: 1px;
-}
-
-.overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 800;
 }

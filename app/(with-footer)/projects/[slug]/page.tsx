@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+
 import { ProjectGallery } from "@/components/projects/ProjectGallery/ProjectGallery";
 import { AnimatedLink } from "@/components/ui/AnimatedLink/AnimatedLink";
 import { Container } from "@/components/ui/Container/Container";
@@ -7,6 +9,21 @@ import styles from "./page.module.css";
 
 export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const project = projects.find((item) => item.slug === slug);
+  if (!project) return {};
+
+  return {
+    title: project.title,
+    description: `${project.type}, ${project.area}, ${project.location}. Фотографии интерьера проекта «${project.title}» — работа дизайнера Софьи-Марии Суворовой.`,
+  };
 }
 
 export default async function ProjectPage({

@@ -1,12 +1,18 @@
-import { Project } from "@/types/project";
+// @ts-check
 
-import { cover as composerCover, gallery as composerGallery } from "./composerImages";
-import { cover as gloraCover, gallery as gloraGallery } from "./gloraImages";
-import { cover as gloraPinkCover, gallery as gloraPinkGallery } from "./gloraPinkImages";
-import { cover as mistolaCover, gallery as mistolaGallery } from "./mistolaImages";
-import { cover as seasideCover, gallery as seasideGallery } from "./seasideImages";
+// eslint-disable-next-line @typescript-eslint/no-require-imports -- Shared with the Node.js image optimizer.
+const { cover: composerCover, gallery: composerGallery } = require("./composerImages");
+// eslint-disable-next-line @typescript-eslint/no-require-imports -- Shared with the Node.js image optimizer.
+const { cover: gloraCover, gallery: gloraGallery } = require("./gloraImages");
+// eslint-disable-next-line @typescript-eslint/no-require-imports -- Shared with the Node.js image optimizer.
+const { cover: gloraPinkCover, gallery: gloraPinkGallery } = require("./gloraPinkImages");
+// eslint-disable-next-line @typescript-eslint/no-require-imports -- Shared with the Node.js image optimizer.
+const { cover: mistolaCover, gallery: mistolaGallery } = require("./mistolaImages");
+// eslint-disable-next-line @typescript-eslint/no-require-imports -- Shared with the Node.js image optimizer.
+const { cover: seasideCover, gallery: seasideGallery } = require("./seasideImages");
 
-export const projects: Project[] = [
+/** @type {import("../../types/project").Project[]} */
+const projects = [
   {
     slug: "mistola-hills",
     type: "Квартира",
@@ -62,3 +68,5 @@ export const projects: Project[] = [
     gallery: gloraGallery,
   },
 ];
+
+module.exports = { projects };

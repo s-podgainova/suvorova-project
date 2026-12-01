@@ -28,10 +28,10 @@ export const Header = () => {
       <header className={styles.header}>
         <Container>
           <div className={styles.inner}>
-            <Link href="/" className={styles.logo} aria-label="На главную">
+            <Link href="/" aria-label="На главную">
               <Image
                 src="/images/LogoHeader.svg"
-                alt="Логоти Suvorova Interior"
+                alt="Логотип Suvorova Interior"
                 width={250}
                 height={59}
               />

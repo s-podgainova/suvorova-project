@@ -38,7 +38,7 @@ export const TextSplitSection = ({
     <div className={`${styles.wrapper} ${className ?? ""}`}>
       {hasHeading && <Heading className={styles.heading}>{heading}</Heading>}
       {hasContent && (
-        <div className={styles.content}>
+        <div>
           {(hasTitle || hasAccent) && (
             <p className={styles.title}>
               {hasTitle && title}

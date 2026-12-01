@@ -27,7 +27,10 @@ const raleway = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Suvorova interiors",
+  title: {
+    default: "Suvorova Interiors — дизайн жилых интерьеров",
+    template: "%s | Suvorova Interiors",
+  },
   description:
     "Портфолио дизайнера интерьеров Сони Суворовой. Реализованные проекты, концепции и авторский подход к созданию пространств.",
   icons: {
