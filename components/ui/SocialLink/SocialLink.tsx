@@ -10,7 +10,7 @@ type SocialLinkProps = {
 
 const socials = {
   instagram: {
-    href: "https://www.instagram.com/sofiamaria.suvorova",
+    href: "https://www.instagram.com/suvorova.interiors/",
     icon: Instagram,
     label: "Instagram",
   },
