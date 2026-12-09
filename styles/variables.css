@@ -27,7 +27,7 @@
   --section-label-letter-spacing: 3px;
   --section-marker-size: 5px;
   --section-marker-text-offset: 15px;
-  --section-marker-top: 13px;
+  --section-marker-top: 0.5lh;
   --section-marker-color: var(--color-accent);
 
   /* Для отдельных компонентов */
