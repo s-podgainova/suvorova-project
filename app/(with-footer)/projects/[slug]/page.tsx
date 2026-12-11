@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { pageMetadata } from "@/app/pageMetadata";
 import { ProjectGallery } from "@/components/projects/ProjectGallery/ProjectGallery";
 import { AnimatedLink } from "@/components/ui/AnimatedLink/AnimatedLink";
 import { Container } from "@/components/ui/Container/Container";
@@ -20,10 +21,13 @@ export async function generateMetadata({
   const project = projects.find((item) => item.slug === slug);
   if (!project) return {};
 
-  return {
-    title: project.title,
-    description: `${project.type}, ${project.area}, ${project.location}. Фотографии интерьера проекта «${project.title}» — работа дизайнера Софьи-Марии Суворовой.`,
-  };
+  return pageMetadata(
+    `/projects/${slug}/`,
+    project.title,
+    `${project.type}, ${project.area}, ${project.location}. Фотографии интерьера проекта «${project.title}» — работа дизайнера Софьи-Марии Суворовой.`,
+    typeof project.cover === "string" ? project.cover : project.cover.src,
+    project.coverAlt,
+  );
 }
 
 export default async function ProjectPage({
